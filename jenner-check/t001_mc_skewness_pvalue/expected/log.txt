@@ -1,0 +1,246 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample rows standing in for the original data.csv */
+4          filename FHS 'data.csv';
+NOTE: Fileref FHS assigned to data.csv.
+5          data _null_;
+6          file FHS;
+7          put 'AGE,TOTALCHOL,SBP,DBP,BMI,CIGSPERDAY,GLUCOSE,HEARTRATE,CVD,HYPERTENSION';
+8          put '38,168,120.2,72.1,34.6,3,111,92,0,0';
+9          put '40,261,148.7,89.2,26.9,7,76,90,1,1';
+10         put '49,299,95.0,57.0,37.0,18,139,80,0,0';
+11         put '44,288,148.0,88.8,21.2,9,136,98,0,1';
+12         put '47,245,97.5,58.5,20.9,22,73,91,0,0';
+13         put '69,259,136.9,82.1,33.8,14,139,84,1,0';
+14         put '50,170,96.2,57.7,29.9,16,128,76,1,0';
+15         put '56,188,105.5,63.3,36.7,13,70,97,0,0';
+16         put '55,237,153.0,91.8,32.2,19,128,92,1,1';
+17         put '39,165,102.4,61.4,32.9,9,138,98,1,0';
+18         put '57,155,115.3,69.2,36.9,11,86,94,0,0';
+19         put '53,183,127.4,76.4,33.0,12,115,86,0,0';
+20         put '52,185,108.6,65.2,34.6,27,135,72,1,0';
+21         put '40,195,122.1,73.3,21.9,21,94,55,1,0';
+22         put '53,151,143.8,86.3,21.8,17,112,94,1,1';
+23         put '38,266,129.3,77.6,36.1,24,136,80,1,0';
+24         put '60,165,123.6,74.2,22.6,6,121,65,0,0';
+25         put '35,295,121.6,73.0,21.9,3,111,94,0,0';
+26         put '59,188,109.0,65.4,31.1,30,109,93,1,0';
+27         put '66,269,126.7,76.0,28.1,9,75,64,0,0';
+28         put '65,191,169.1,101.5,28.8,6,132,78,0,1';
+29         put '40,216,142.2,85.3,28.8,29,86,77,0,1';
+30         put '56,207,133.4,80.0,30.7,25,89,70,1,0';
+31         put '68,276,139.8,83.9,25.8,0,68,72,1,0';
+32         put '57,264,101.7,61.0,34.4,23,109,78,0,0';
+33         put '47,236,115.0,69.0,22.9,19,65,85,1,0';
+34         put '42,249,140.5,84.3,33.9,24,90,85,0,1';
+35         put '40,251,121.2,72.7,27.8,23,75,65,0,0';
+36         put '44,271,134.2,80.5,31.5,11,84,90,0,0';
+37         put '43,261,137.5,82.5,37.7,6,92,56,1,0';
+38         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref FHS (/tmp/work/r_5c9f219362e94e40b19c6db933337047/data.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+39
+40         filename FHS "data.csv";
+NOTE: Fileref FHS assigned to data.csv.
+41
+42         /* Import data */
+43         DATA A;
+44         INFILE FHS DSD FIRSTOBS = 2;
+45         INPUT AGE TOTALCHOL SBP DBP BMI CIGSPERDAY GLUCOSE HEARTRATE CVD HYPERTENSION;
+46         RUN;
+NOTE: DATA WORK.A
+
+NOTE: Reading from fileref FHS (data.csv)
+
+NOTE: 30 records were read from the infile FHS.
+NOTE: The data set WORK.A has 30 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47
+48         /* Save k3 and sample size in dataset B */
+49         PROC UNIVARIATE DATA=A NOPRINT;
+50         VAR SBP;
+51         OUTPUT OUT=B SKEW=k3obs N=N;
+52         RUN;
+NOTE: PROC UNIVARIATE
+NOTE: The data set WORK.B has 1 observations and 2 variables.
+53
+54         /* Adds Nruns = number of MC runs to dataset B */
+55         DATA B; SET B; Nruns = 10000;
+56         RUN;
+NOTE: DATA WORK.B
+
+
+NOTE: There were 1 observations read from the data set WORK.B.
+NOTE: The data set WORK.B has 1 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57
+58         /* Adds title to dataset B */
+59         PROC PRINT DATA=B; TITLE 'Data set B. Observed statistic';
+60         RUN;
+NOTE: PROC PRINT data=WORK.B
+
+
+NOTE: There were 1 observations read from the data set WORK.B.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+61
+62         /* Create dataset MC using dataset B */
+63         DATA MC; SET B;
+64         RETAIN SEED 83859;
+65         DO MCrun=1 TO Nruns;
+66           DO j=1 TO N;
+67             CALL RANNOR(SEED, X);
+68             OUTPUT;
+69           END;
+70         END;
+71         RUN;
+NOTE: DATA WORK.MC
+
+
+NOTE: There were 1 observations read from the data set WORK.B.
+NOTE: The data set WORK.MC has 1000 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  1.08 seconds
+  cpu   1.08 seconds
+72
+73         /* Compute k3 for each sample */
+74         PROC UNIVARIATE DATA=MC NOPRINT;
+75         VAR X;
+76         BY MCrun;
+77         OUTPUT OUT=C SKEW=k3;
+78         RUN;
+NOTE: PROC UNIVARIATE
+NOTE: The data set WORK.C has 4 observations and 2 variables.
+79
+80         /* Null distribution of k3 = skewness */
+81         PROC UNIVARIATE DATA=C;
+82         VAR k3;
+83         HISTOGRAM;
+84         RUN;
+NOTE: PROC UNIVARIATE
+85
+86         /* Extending dataset B to the dimension as C: Repeating content of data B Nruns times */
+87         DATA B; SET B;
+88         DO i=1 TO Nruns;
+89         OUTPUT;
+90         END;
+91         RUN;
+NOTE: DATA WORK.B
+
+
+NOTE: There were 1 observations read from the data set WORK.B.
+NOTE: The data set WORK.B has 1000 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+92
+93         /* The indicator is 1 if k3 <= k3obs and 0 if k3 > k3obs */
+94         DATA D; MERGE B C;
+95         indicator = (k3 <= k3obs);
+96         RUN;
+NOTE: DATA WORK.D
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      96 at 95:17
+
+NOTE: There were 100 observations read from the data set WORK.B.
+NOTE: There were 4 observations read from the data set WORK.C.
+NOTE: The data set WORK.D has 100 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+97
+98         /* The probability of k3 < k3obs  */
+99         PROC MEANS DATA=D NOPRINT;
+100        VAR indicator;
+101        OUTPUT OUT=E MEAN=Pvalue;
+102        RUN;
+NOTE: PROC MEANS
+NOTE: The data set WORK.E has 1 observations and 3 variables.
+NOTE: PROC MEANS statement used.
+103
+104        /* Report the p-value */
+105        PROC PRINT DATA=E; TITLE 'Estimated p-value';
+106        VAR Pvalue;
+107        RUN;
+NOTE: PROC PRINT data=WORK.E
+
+
+NOTE: There were 1 observations read from the data set WORK.E.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+108        /* p-value = 1
+109           we do not reject H0
+110           => Skewness is not equal to 0
+111           => we can conclude that SBP is not normally distributed. */
+112
+113        /* Draw new sample from N(0,6/N) as the distribution of k3 */
+114        DATA F;
+115        SEED = 1660519;
+116        DO j=1 TO 4434;
+117        	X = sqrt(6/4434) * RANNOR(SEED);
+118        	OUTPUT;
+119        END;
+120        RUN;
+NOTE: DATA WORK.F
+
+
+NOTE: The data set WORK.F has 1000 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+121
+122        /* The indicator is 1 if X <= 1.1479005625 and 0 if X > 1.1479005625 */
+123        DATA G; MERGE F;
+124        indicator = (X <= 1.1479005625);
+125        RUN;
+NOTE: DATA WORK.G
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 100 observations read from the data set WORK.F.
+NOTE: The data set WORK.G has 100 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+126
+127        /* The probability of X <= 1.1479005625 */
+128        PROC MEANS DATA=G NOPRINT;
+129        VAR indicator;
+130        OUTPUT OUT=H MEAN=Pvalue;
+131        RUN;
+NOTE: PROC MEANS
+NOTE: The data set WORK.H has 1 observations and 3 variables.
+NOTE: PROC MEANS statement used.
+132
+133        /* Report the p-value */
+134        PROC PRINT DATA=H; TITLE 'Estimated p-value';
+135        VAR Pvalue;
+136        RUN;
+NOTE: PROC PRINT data=WORK.H
+
+
+NOTE: There were 1 observations read from the data set WORK.H.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+137        /* p-value = 1
+138           we do not reject H0
+139           => Skewness is not equal to 0
+140           => we can conclude that SBP is not normally distributed. */
+141

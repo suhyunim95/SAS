@@ -1,0 +1,80 @@
+                                             Data set B. Observed statistic        05:16 Tuesday, December 8, 2026     1
+
+                                             Obs     k3obs      N    Nruns
+
+                                              1     0.15638    30    10000
+
+
+                                             Data set B. Observed statistic        05:16 Tuesday, December 8, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  k3
+
+                                                        Moments
+
+                            N                           4    Sum Weights                  4
+                            Mean               -0.0751688    Sum Observations    -0.3006752
+                            Std Deviation      0.48172862    Variance            0.23206247
+                            Skewness           1.99786866    Kurtosis            3.99277917
+                            Uncorrected SS      0.7187888    Corrected SS         0.6961874
+                            Coeff Variation    -640.86243    Std Error Mean      0.24086431
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     -0.07517     Std Deviation            0.48173
+                                 Median   -0.31208     Variance                 0.23206
+                                 Mode           .      Range                    0.97110
+                                                       Interquartile Range      0.49440
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  -0.31208    Pr > |t|    0.7754
+                                    Sign           M        -1    Pr >= |M|   0.6250
+                                    Signed Rank    S        -1    Pr >= |S|   0.8750
+
+                                                Quantiles (Definition 5)
+
+                                                Level        Quantile
+                                                ----------  ---------
+                                                100% Max     0.647295
+                                                99%          0.647295
+                                                95%          0.647295
+                                                90%          0.647295
+                                                75% Q3       0.172033
+                                                50% Median  -0.312083
+                                                25% Q1      -0.322370
+                                                10%         -0.323804
+                                                5%          -0.323804
+                                                1%          -0.323804
+                                                0% Min      -0.323804
+
+                                                  Extreme Observations          
+
+                                              Lowest               Highest
+                                            Value       Obs      Value       Obs
+                                        ---------  --------  ---------  --------
+                                        -0.323804         2  -0.323804         2
+                                        -0.320937         4  -0.320937         4
+                                        -0.303230         1  -0.303230         1
+                                         0.647295         3   0.647295         3
+
+
+                                                   Estimated p-value               05:16 Tuesday, December 8, 2026     3
+
+                                                     Obs    Pvalue
+
+                                                      1      0.99
+
+
+                                                   Estimated p-value               05:16 Tuesday, December 8, 2026     4
+
+                                                     Obs    Pvalue
+
+                                                      1        1
+

@@ -1,0 +1,46 @@
+                                                   The Jenner System               05:16 Tuesday, December 8, 2026     1
+
+                                                  The TTEST Procedure
+                                                    Variable:  diff
+
+                                      N      Mean   Std Dev   Std Err   Minimum   Maximum
+                               --------  --------  --------  --------  --------  --------
+                                    100    0.2120    2.0885    0.2089   -4.7314    7.4920
+
+                                            95% CL Mean                  95% CL Std Dev
+                                   Mean     Lower     Upper   Std Dev     Lower     Upper
+                               --------  --------  --------  --------  --------  --------
+                                 0.2120   -0.2024    0.6264    2.0885    1.8337    2.4262
+
+                                                    DF   t Value  Pr > |t|
+                                              --------  --------  --------
+                                                    99      1.02    0.3126
+
+
+                                             Estimated coverage probability        05:16 Tuesday, December 8, 2026     2
+
+                                                     Obs    covprob
+
+                                                      1        1
+
+
+                                             Estimated coverage probability        05:16 Tuesday, December 8, 2026     3
+
+                                                     Obs    covprob
+
+                                                      1       0.8
+
+
+                                             Estimated coverage probability        05:16 Tuesday, December 8, 2026     4
+
+                                                     Obs    covprob
+
+                                                      1       0.4
+
+
+                                             Estimated coverage probability        05:16 Tuesday, December 8, 2026     5
+
+                                                     Obs    covprob
+
+                                                      1        1
+

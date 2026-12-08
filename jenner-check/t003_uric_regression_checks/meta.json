@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_uric_regression_checks",
+  "source_file": "Problem 3.sas",
+  "source_blob_sha": "1ba0bc6777c40bde17cc249f04d7a4da8637ed6a",
+  "source_commit": "887925bc1c2e5184160d9247cd2695c037475970",
+  "notes": "Problem 3 part 1 (full model, ADJRSQ selection, LACKFIT); data.csv path pointed at a 60-row sample written by autoexec"
+}

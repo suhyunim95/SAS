@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_mc_skewness_pvalue",
+  "source_file": "Problem 1.sas",
+  "source_blob_sha": "3638bde3fe0c63e92bf3a6990ba61cc2307c2100",
+  "source_commit": "887925bc1c2e5184160d9247cd2695c037475970",
+  "notes": "Monte Carlo skewness test of SBP (first half of Problem 1.sas); data.csv path pointed at a 30-row sample written by autoexec"
+}
